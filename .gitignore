@@ -1,0 +1,13 @@
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+*.auto.tfvars
+*.secret.tfvars
+.env
+.env.*
+!*.example
+backend.generated.tf
+.review/
