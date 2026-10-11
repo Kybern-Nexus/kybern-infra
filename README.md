@@ -54,8 +54,11 @@ Never copy V1/production configuration. Upload permissions are restricted to the
 assignments/ prefix. No production bucket access is granted by these policies.
 
 Publish roles trust only each exact repository's GitHub environment `staging`.
-Configure that environment to allow main and require deployment approval; set its
+Configure that environment to allow main; set its
 AWS_STAGING_PUBLISH_ROLE_ARN variable to the corresponding Terraform output.
+The initial environment uses manual workflow dispatch and successful main CI.
+GitHub rejected required-reviewer protection for the current private-repository
+billing plan. Add that protection when supported; it is not currently enforced.
 Terraform creates only the policy named kybern-v2-staging-runtime on the shared
 EC2 role; it preserves existing attachments. Any broader permissions already on
 that role remain outside V2 ownership and require separate review.
