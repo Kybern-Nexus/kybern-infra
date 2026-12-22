@@ -59,9 +59,14 @@ AWS_STAGING_PUBLISH_ROLE_ARN variable to the corresponding Terraform output.
 The initial environment uses manual workflow dispatch and successful main CI.
 GitHub rejected required-reviewer protection for the current private-repository
 billing plan. Add that protection when supported; it is not currently enforced.
-Terraform creates only the policy named kybern-v2-staging-runtime on the shared
-EC2 role; it preserves existing attachments. Any broader permissions already on
-that role remain outside V2 ownership and require separate review.
+Terraform manages the named `kybern-v2-staging-runtime` and
+`kybern-v2-staging-historical-media-read` policies on the shared EC2 role and
+preserves existing attachments. The historical media policy grants only
+`s3:GetObject` on the staging uploads bucket's `legacy-imports/*` objects. It
+does not grant bucket listing or historical object writes or deletions. This is
+an instance-role grant, not a Gateway-only process identity; the Gateway still
+enforces learner authorization. Any broader permissions already on that role
+remain outside V2 ownership and require separate review.
 
 Container access to the instance role requires suitable IMDS settings. Verify the
 existing host first. Changes to shared-host metadata/networking need an explicitly
